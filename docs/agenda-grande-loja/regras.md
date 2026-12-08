@@ -8,16 +8,21 @@
 
 ## 1. Objetivo
 
-Acabar com o choque de datas entre as sessões magnas das Lojas jurisdicionadas, que hoje ocorre porque mais de uma Loja marca evento para o mesmo dia. Para isso, o agendamento passa a ser feito num sistema online, público e transparente, no qual a data registrada primeiro fica bloqueada para as demais Lojas.
+Acabar com o choque de datas entre os eventos das Lojas jurisdicionadas, que hoje ocorre porque mais de uma Loja marca evento para o mesmo dia. Para isso, o agendamento passa a ser feito num sistema online, público e transparente, no qual a data registrada primeiro fica bloqueada para as demais.
 
 ## 2. Escopo
 
-- O sistema controla **somente a agenda** das sessões magnas:
-  - **Iniciação**
-  - **Elevação**
-  - **Exaltação**
-- O sistema também registra os **eventos da Grande Loja**.
-- **Não há** anexação de documentos, análise ou aprovação por parte da Grande Secretaria ou da Grande Loja. O registro feito pela Loja vale por si só.
+O sistema controla **somente a agenda** dos seguintes tipos de registro:
+
+| Tipo | Quem registra | Alerta de placet (R7) |
+|---|---|:-:|
+| Sessão magna de **Iniciação** | Loja | sim |
+| Sessão magna de **Elevação** | Loja | sim |
+| Sessão magna de **Exaltação** | Loja | sim |
+| **Evento festivo** | Loja | não |
+| **Evento da Grande Loja** | Grande Secretário | não |
+
+- **Não há** anexação de documentos, análise ou aprovação por parte da Grande Secretaria ou da Grande Loja. O registro vale por si só.
 - **Não há** geração de prancha. O processo é 100% digital.
 
 ## 3. Regiões (Vales)
@@ -53,27 +58,43 @@ As Lojas ficam divididas em dois Vales:
 
 ## 4. Regras de agendamento
 
-**R1. Canal oficial.** O registro no sistema é o meio oficial de agendamento das sessões magnas.
+**R1. Canal oficial.** O registro no sistema é o meio oficial de agendamento.
 
-**R2. Registro pela própria Loja.** O registro é feito pela própria Loja, pelo **Venerável Mestre** ou pelo **Secretário**.
+**R2. Quem registra.**
+- A Loja registra os **próprios** eventos, pelo **Venerável Mestre** ou pelo **Secretário**.
+- O **Grande Secretário** é o **único** que pode registrar em nome de **outra Loja** (ver R12) e em nome da **Grande Loja** (ver R10).
 
-**R3. Uma sessão magna por dia em cada Vale.** Em cada Vale só pode haver **uma** sessão magna por dia.
+**R3. Um evento por dia em cada Vale.** Em cada Vale só pode haver **um** evento por dia, **qualquer que seja o tipo**: Iniciação, Elevação, Exaltação ou evento festivo. *(P1 decidida.)*
 
-**R4. Vales independentes.** Duas Lojas podem registrar sessões no mesmo dia desde que sejam de Vales diferentes (uma do Vale do Acre e outra do Vale do Juruá).
+**R4. Vales independentes.** Duas Lojas podem registrar eventos no mesmo dia desde que sejam de Vales diferentes (uma do Vale do Acre e outra do Vale do Juruá).
 
 **R5. Quem registra primeiro bloqueia.** A data fica bloqueada **no momento do registro**. Não existe pré-reserva nem fila de espera. Vale a ordem cronológica de registro no sistema.
 
 **R6. Livre escolha.** A Loja escolhe livremente suas datas, desde que a data não esteja bloqueada por outro registro do mesmo Vale, por evento da Grande Loja ou por Soberana Assembleia.
 
-**R7. Antecedência mínima de 15 dias.** A data escolhida deve estar a pelo menos **15 dias** do dia do registro, prazo necessário para a expedição dos placets.
+**R7. Antecedência de 15 dias: alerta, não bloqueio.**
+- Nas sessões magnas (Iniciação, Elevação e Exaltação), se a data escolhida estiver a **menos de 15 dias** do registro, o sistema **permite** o registro, mas exibe um **alerta de possível risco na expedição dos placets**.
+- O alerta fica visível no registro, para que a Grande Secretaria e a Loja saibam que o prazo está apertado.
+- **Eventos festivos** e **eventos da Grande Loja** não exibem esse alerta.
 
 **R8. Rodadas.**
 - **1ª rodada:** cada Loja pode registrar **uma** data de Iniciação, **uma** de Elevação e **uma** de Exaltação.
-- **2ª rodada:** abre **depois que todas as Lojas tiverem feito sua escolha** na 1ª rodada. Nela cada Loja pode registrar uma **segunda** data de cada tipo, por exemplo quando faz mais de uma Iniciação no ano.
+- **Abertura da 1ª rodada:** na data da **última Soberana Assembleia do ano anterior** (Solstício de Verão, 2º sábado de dezembro).
+- **Encerramento da 1ª rodada:** na data da **primeira Soberana Assembleia do ano** (Equinócio de Outono, 2º sábado de março), ou antes, se todas as Lojas já tiverem feito sua escolha. *(P2 decidida.)*
+- **2ª rodada:** abre quando a 1ª rodada se encerra. Nela cada Loja pode registrar uma **segunda** data de cada tipo, por exemplo quando faz mais de uma Iniciação no ano.
 
-**R9. Alteração e exclusão.** A Loja pode alterar ou excluir livremente os próprios registros. Uma data excluída ou deixada para trás numa alteração fica **imediatamente livre** para as demais Lojas.
+Calendário das rodadas:
 
-**R10. Eventos da Grande Loja.** A Grande Loja pode registrar datas para seus eventos e **segue as mesmas regras** das Lojas.
+| Ano das sessões | 1ª rodada abre | 1ª rodada encerra (no máximo) |
+|---|---|---|
+| 2027 | 12/12/2026 | 13/03/2027 |
+| 2028 | 11/12/2027 | 11/03/2028 |
+
+**R9. Alteração e exclusão.** A Loja pode alterar ou excluir livremente os próprios registros. Uma data excluída ou deixada para trás numa alteração fica **imediatamente livre** para os demais.
+
+**R10. Eventos da Grande Loja.** A Grande Loja registra suas datas pelo Grande Secretário e segue as mesmas regras das Lojas, com uma diferença: o evento da Grande Loja bloqueia a data **nos dois Vales**. *(P7 decidida.)*
+
+**R17. Eventos festivos.** As Lojas também registram seus eventos festivos na agenda, com as mesmas regras das sessões magnas (R3 a R9), mas sem o alerta de placet (R7).
 
 ## 5. Datas bloqueadas: Soberanas Assembleias
 
@@ -91,17 +112,25 @@ As datas são calculadas automaticamente a cada ano. As de 2027 conferem com as 
 ## 6. Exceção: envio de prancha
 
 **R12.** O envio de prancha física à Grande Loja continua possível, mas é **desestimulado** por causa da demora do trâmite analógico.
-- Nesse caso, quem faz o registro no sistema é o Secretário (ver pendência P4).
+- Nesse caso, quem faz o registro no sistema é o **Grande Secretário**, em nome da Loja. *(P4 decidida.)*
+- A auditoria indica que o registro foi feito pelo Grande Secretário em nome da Loja.
 - O bloqueio da data só vale **a partir do momento em que o registro é feito no sistema**, e não da data de envio da prancha.
 
-## 7. Transparência e auditoria
+## 7. Acesso, transparência e auditoria
 
-**R13. Página pública.** Há uma página pública, de acesso livre e sem login, com o calendário de todas as sessões magnas e eventos registrados.
+**R13. Página pública.** Há uma página pública, de acesso livre e sem login, com o calendário de todos os eventos registrados.
 
-**R14. Área restrita.** Só o **Venerável Mestre** e o **Secretário** de cada Loja têm acesso à área restrita da sua Loja, onde registram, alteram e excluem datas.
+**R14. Área restrita.** Têm acesso à área restrita:
 
-**R15. Auditoria.** O sistema registra, para cada data:
-- quem **registrou**, e quando;
+| Perfil | O que pode fazer |
+|---|---|
+| Venerável Mestre da Loja | registrar, alterar e excluir os eventos da **própria** Loja |
+| Secretário da Loja | registrar, alterar e excluir os eventos da **própria** Loja |
+| Grande Secretário | registrar, alterar e excluir em nome de **qualquer Loja** e da **Grande Loja** |
+| Grão-Mestre | acesso à área restrita (permissões a definir, ver P13) |
+
+**R15. Auditoria.** O sistema registra, para cada evento:
+- quem **registrou**, e quando (e, se for o caso, em nome de qual Loja);
 - quem **alterou**, o que mudou (valor anterior e novo) e quando;
 - quem **excluiu**, e quando.
 
@@ -111,15 +140,28 @@ As datas são calculadas automaticamente a cada ano. As de 2027 conferem com as 
 
 | # | Questão | Observação |
 |---|---|---|
-| P1 | A regra "uma sessão por dia" vale para **qualquer** sessão magna ou para **cada tipo**? | Ex.: no mesmo dia e Vale, pode haver uma Iniciação numa Loja e uma Exaltação em outra? A redação atual (R3) assume **uma sessão magna de qualquer tipo** por dia e por Vale. |
-| P2 | O que acontece se uma Loja **não fizer** sua escolha na 1ª rodada? | Sem prazo, uma única Loja trava a 2ª rodada para todas. Sugestão: a 1ª rodada tem data de encerramento, e quem não escolheu até lá perde a prioridade. |
-| P3 | Na 1ª rodada, a Loja é obrigada a escolher os três tipos, ou pode escolher só um ou dois? | Afeta o critério de "todas as Lojas fizeram sua escolha". |
-| P4 | No caso de prancha (R12), quem registra: o **Secretário da Loja** ou a **Grande Secretaria** em nome dela? | Se for a Grande Secretaria, ela precisa de acesso para registrar em nome de qualquer Loja, e a auditoria deve indicar isso. |
+| P3 | Na 1ª rodada, a Loja é obrigada a escolher os três tipos, ou pode escolher só um ou dois? | Afeta o encerramento antecipado da 1ª rodada ("todas as Lojas fizeram sua escolha"). |
 | P5 | Existe 3ª rodada ou rodadas seguintes? | Ou, depois da 2ª, o registro fica livre e sem limite? |
-| P6 | Qual o ciclo das rodadas? Ano civil (jan–dez)? Quando abre a 1ª rodada de cada ano? | Ex.: 1ª rodada de 2028 abre em 01/11/2027. |
-| P7 | Eventos da Grande Loja bloqueiam **um Vale** ou **os dois**? Estão sujeitos às rodadas e à antecedência de 15 dias? | R10 diz que seguem "as mesmas regras". |
-| P8 | A alteração de data também exige 15 dias de antecedência para a **nova** data? E existe prazo mínimo para excluir ou alterar uma sessão próxima? | Ex.: excluir uma sessão a 2 dias dela. |
-| P9 | Quando a Loja altera um registro na 1ª rodada, ele continua contando como escolha da 1ª rodada? | Sugestão: sim, a alteração não muda a rodada do registro. |
-| P10 | Quem administra o sistema (cadastro de Lojas, Veneráveis e Secretários, troca de gestão)? | Sugestão: um perfil de administrador na Grande Secretaria. |
-| P11 | Há outras datas a bloquear além das Soberanas Assembleias? | Ex.: posse do Grão-Mestre, 20 de agosto (Dia do Maçom), feriados. |
-| P12 | Sábados, domingos e dias úteis: há alguma restrição de dia da semana? | |
+| P8 | Existe prazo mínimo para excluir ou alterar um evento próximo? | Ex.: excluir uma sessão a 2 dias dela. |
+| P9 | Quando a Loja altera um registro da 1ª rodada, ele continua contando como escolha da 1ª rodada? | Sugestão: sim, a alteração não muda a rodada do registro. |
+| P10 | Quem administra o sistema (cadastro de Lojas, Veneráveis e Secretários, troca de gestão)? | Sugestão: o Grande Secretário. |
+| P11 | Há outras datas a bloquear além das Soberanas Assembleias? | Ex.: posse do Grão-Mestre, 20 de agosto (Dia do Maçom), feriados. Ou basta a Grande Loja registrá-las como evento próprio (R10)? |
+| P12 | Há alguma restrição de dia da semana? | |
+| P13 | O que o **Grão-Mestre** pode fazer na área restrita? | Só consultar? Registrar eventos da Grande Loja? Registrar em nome das Lojas? Hoje, pela R2, só o Grande Secretário registra em nome de terceiros. |
+| P14 | **Eventos festivos** entram nas rodadas? Se sim, quantos por rodada? | Ex.: um evento festivo na 1ª rodada, outro na 2ª. Ou ficam livres, sem limite? |
+| P15 | **Eventos da Grande Loja** entram nas rodadas, ou podem ser registrados a qualquer momento? | |
+| P16 | Uma Loja que não registrou nada até o encerramento da 1ª rodada pode registrar depois? | Pela regra atual, sim, mas já dentro da 2ª rodada, concorrendo com todas. |
+| P17 | Implantação: a 1ª rodada de 2027 abriria em **12/12/2026**. O sistema estará pronto a tempo, ou haverá uma regra de transição para 2027? | Também há as datas que as Lojas já combinaram por prancha para 2027: serão lançadas pelo Grande Secretário antes da abertura? |
+
+## 9. Histórico de decisões
+
+| Data | Decisão |
+|---|---|
+| 08/12/2026 | Regras iniciais: Vales, bloqueio por ordem de registro, rodadas, Soberanas Assembleias, prancha, transparência e auditoria. |
+| 08/12/2026 | Antecedência de 15 dias passa a ser **alerta**, não bloqueio (R7). |
+| 08/12/2026 | Grão-Mestre e Grande Secretário têm acesso à área restrita (R14). |
+| 08/12/2026 | Eventos festivos das Lojas entram na agenda, sem alerta de placet (R17). |
+| 08/12/2026 | P1: um evento por dia por Vale, qualquer que seja o tipo (R3). |
+| 08/12/2026 | P2: a 1ª rodada encerra na 1ª Soberana Assembleia do ano e abre na última do ano anterior (R8). |
+| 08/12/2026 | P4: em caso de prancha, registra o Grande Secretário, único que registra em nome de outras Lojas e da Grande Loja (R2, R12). |
+| 08/12/2026 | P7: evento da Grande Loja bloqueia os dois Vales (R10). |
