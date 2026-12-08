@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo_tipo, rodada with context %}
+{% block titulo %}Auditoria{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h2>Auditoria</h2>
+  <span class="suave">{{ total }} operação(ões)</span>
+</div>
+<p class="suave">Quem registrou, alterou e excluiu cada data, e quando. Informação pública, como todo o sistema.</p>
+
+<form method="get" class="filtros" data-auto>
+  <select name="loja" aria-label="Filtrar por Loja" onchange="this.form.submit()">
+    <option value="">Todas as Lojas e a Grande Loja</option>
+    <option value="gl" {{ 'selected' if filtro == 'gl' }}>Grande Loja</option>
+    {% for id, nome in lojas %}<option value="{{ id }}" {{ 'selected' if filtro == id|string }}>{{ nome }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn sec" type="submit">Filtrar</button></noscript>
+</form>
+
+<div class="cartao">
+{% if linhas %}
+  <ul class="lista auditoria">
+  {% for a in linhas %}
+    <li>
+      <div class="aud-cab">
+        <span class="acao acao-{{ a.acao|lower }}">{{ {'REGISTROU': 'Registrou', 'ALTEROU': 'Alterou', 'EXCLUIU': 'Excluiu'}[a.acao] }}</span>
+        <time>{{ a.quando|data_hora }}</time>
+      </div>
+      <div class="aud-corpo">
+        {{ selo_tipo(a.tipo) }}
+        <strong>{{ a.data|data_semana }}</strong>
+        {% if a.alerta_placet %}<span title="Menos de 15 dias de antecedência">⚠️</span>{% endif %}
+        · {{ a.loja_nome }}{% if a.titulo %} · {{ a.titulo }}{% endif %}{% if a.rodada %} · {{ rodada(a.rodada) }}{% endif %}
+      </div>
+      {% if a.acao == 'ALTEROU' %}
+      <div class="aud-mudanca">
+        {% if a.data_anterior != a.data %}Data: <s>{{ a.data_anterior|data }}</s> → <b>{{ a.data|data }}</b>{% endif %}
+        {% if (a.titulo_anterior or '') != (a.titulo or '') %}{% if a.data_anterior != a.data %} · {% endif %}Descrição: <s>{{ a.titulo_anterior or '—' }}</s> → <b>{{ a.titulo or '—' }}</b>{% endif %}
+      </div>
+      {% endif %}
+      <div class="sub">Por {{ a.usuario_nome }} ({{ a.usuario_funcao }}){% if a.em_nome_de %}, <b>em nome da Loja</b>{% endif %}</div>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p class="vazio-msg">Nenhuma operação registrada ainda.</p>
+{% endif %}
+</div>
+
+{% if paginas > 1 %}
+<nav class="paginas">
+  {% if pagina > 1 %}<a class="btn sec pequeno" href="{{ url_for('publico.auditoria', pagina=pagina - 1, loja=filtro or None) }}">← Mais recentes</a>{% endif %}
+  <span class="suave">Página {{ pagina }} de {{ paginas }}</span>
+  {% if pagina < paginas %}<a class="btn sec pequeno" href="{{ url_for('publico.auditoria', pagina=pagina + 1, loja=filtro or None) }}">Mais antigas →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

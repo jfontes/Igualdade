@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% from "_macros.html" import rodada with context %}
+{% block titulo %}Calendário {{ ano }}{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <div>
+    <h2>Calendário de {{ ano }}</h2>
+    <div class="suave">{{ nome_loja }}{% if loja %} · {{ VALES[loja.vale] }}{% else %} · bloqueia os dois Vales{% endif %}</div>
+  </div>
+  {% if anos|length > 1 %}
+  <nav class="abas" aria-label="Ano">
+    {% for a in anos %}<a href="{{ url_for('calendario.minha', loja=chave, ano=a) }}" class="{{ 'ativo' if a == ano }}">{{ a }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+</div>
+
+{% if opcoes_loja %}
+<form method="get" class="filtros">
+  <input type="hidden" name="ano" value="{{ ano }}">
+  <select name="loja" aria-label="Calendário de" onchange="this.form.submit()">
+    {% for valor, nome in opcoes_loja %}<option value="{{ valor }}" {{ 'selected' if valor == chave }}>{{ nome }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn sec" type="submit">Abrir</button></noscript>
+</form>
+{% endif %}
+
+<div class="cartao rodada fase-{{ sit.fase }}">
+  <div class="rodada-cab">
+    <span class="selo-fase">{{ ano }} · {% if loja %}{{ sit.nome_fase }}{% else %}Grande Loja{% endif %}</span>
+    <p>{% if loja %}{{ sit.descricao }}{% else %}Os eventos da Grande Loja podem ser registrados a qualquer momento (fora das rodadas) e ocupam a data nos dois Vales.{% endif %}</p>
+  </div>
+</div>
+
+{% if erros %}
+<div class="caixa-erro" role="alert">
+  <strong>Nada foi salvo. Corrija e salve de novo:</strong>
+  <ul>{% for e in erros %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+{% if faltando %}
+<div class="caixa-aviso" role="alert">
+  <strong>Sua Loja está cadastrando o calendário da 1ª rodada sem: {{ faltando|join(', ') }}.</strong>
+  <p>Enquanto a 1ª rodada estiver aberta, você ainda poderá incluir essas datas. Deseja salvar assim?</p>
+  <div class="botoes">
+    <button class="btn" type="submit" form="cal" name="confirmado" value="1">Sim, salvar assim</button>
+    <a class="btn sec" href="#cal">Voltar e completar</a>
+  </div>
+</div>
+{% endif %}
+
+{% if not sit.aberta %}
+<div class="cartao vazio-msg"><span class="ic">⏳</span>{{ sit.descricao }}</div>
+{% else %}
+<form method="post" id="cal" class="calendario" data-uma-vez
+      {% if loja and sit.fase == 1 %}data-checar-faltando{% endif %}
+      data-disponibilidade="{{ url_for('calendario.disponibilidade', loja=chave) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="loja" value="{{ chave }}">
+  <input type="hidden" name="ano" value="{{ ano }}">
+  <input type="hidden" name="confirmado" value="" data-confirmado>
+
+  {% for s in secoes %}
+  <section class="cartao secao" data-secao="{{ s.nome }}" {% if s.registros %}data-tem-registro{% endif %}>
+    <h3>{{ s.nome }}</h3>
+    {% for r in s.registros %}
+    <div class="linha-data {{ 'passada' if r.passada }}">
+      <div class="campo">
+        <label for="data_{{ r.id }}">{{ rodada(r.rodada) or 'Data' }}{% if r.alerta_placet %} · ⚠️ menos de 15 dias{% endif %}</label>
+        {% if r.passada %}
+          <input id="data_{{ r.id }}" type="date" value="{{ r.data }}" disabled>
+          <span class="dica">Evento realizado: fica no histórico.</span>
+        {% else %}
+          <input id="data_{{ r.id }}" name="data_{{ r.id }}" type="date" required min="{{ hoje.isoformat() }}"
+                 max="{{ ano }}-12-31" value="{{ valores.get('data_' ~ r.id, r.data) }}"
+                 data-checar data-ignorar="{{ r.id }}" {% if s.placet %}data-placet{% endif %}>
+          <span class="status-data" aria-live="polite"></span>
+        {% endif %}
+      </div>
+      {% if s.tipo in ('EGRO', 'GL') %}
+      <div class="campo">
+        <label for="titulo_{{ r.id }}">{{ 'Nome do evento' if s.tipo == 'GL' else 'Descrição (opcional)' }}</label>
+        <input id="titulo_{{ r.id }}" name="titulo_{{ r.id }}" value="{{ valores.get('titulo_' ~ r.id, r.titulo or '') }}"
+               maxlength="120" {% if s.tipo == 'GL' %}required{% endif %} {% if r.passada %}disabled{% endif %}>
+      </div>
+      {% endif %}
+      {% if not r.passada %}
+      <button class="btn perigo pequeno" type="submit" formaction="{{ url_for('calendario.excluir', reg_id=r.id) }}"
+              formnovalidate data-confirmar="Excluir a data {{ r.data|data }} de {{ s.nome }}? Ela ficará livre para outras Lojas.">Excluir</button>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    {% if s.pode_novo %}
+    <div class="linha-data nova">
+      <div class="campo">
+        <label for="novo_{{ s.tipo }}">{% if s.registros %}Nova data{% else %}Data{% endif %}</label>
+        <input id="novo_{{ s.tipo }}" name="novo_{{ s.tipo }}" type="date" min="{{ hoje.isoformat() }}" max="{{ ano }}-12-31"
+               value="{{ valores.get('novo_' ~ s.tipo, '') }}" data-checar {% if s.placet %}data-placet{% endif %}>
+        <span class="status-data" aria-live="polite"></span>
+      </div>
+      {% if s.tipo in ('EGRO', 'GL') %}
+      <div class="campo">
+        <label for="novo_titulo_{{ s.tipo }}">{{ 'Nome do evento' if s.tipo == 'GL' else 'Descrição (opcional)' }}</label>
+        <input id="novo_titulo_{{ s.tipo }}" name="novo_titulo_{{ s.tipo }}" maxlength="120"
+               value="{{ valores.get('novo_titulo_' ~ s.tipo, '') }}"
+               placeholder="{{ 'Ex.: Posse do Grão-Mestre' if s.tipo == 'GL' else 'Ex.: Aniversário da Loja' }}">
+      </div>
+      {% endif %}
+    </div>
+    {% elif s.motivo %}
+    <p class="dica">{{ s.motivo }}</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <p class="dica bloqueadas">Datas bloqueadas para todas as Lojas (Soberanas Assembleias):
+    {% for d in assembleias %}{{ d|data }}{{ ', ' if not loop.last }}{% endfor %}.
+    <a href="{{ url_for('publico.agenda', ano=ano, vale=loja.vale if loja else None) }}">Ver a agenda</a>.</p>
+
+  <div class="barra-salvar">
+    <button class="btn bloco" type="submit">💾 Salvar calendário</button>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

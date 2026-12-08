@@ -158,7 +158,20 @@ As datas são calculadas automaticamente a cada ano. As de 2027 conferem com as 
 
 Nenhuma pendência em aberto.
 
-## 9. Histórico de decisões
+## 9. Decisões de implementação (a confirmar)
+
+Pontos que o sistema precisou definir e que as regras não diziam expressamente:
+
+| # | Decisão | Motivo |
+|---|---|---|
+| I1 | O acesso à área restrita é por **CIM e senha** (senha inicial = CIM, trocada no primeiro acesso). | Mesmo padrão da área restrita do site da GLEAC. |
+| I2 | A rodada encerra **no início do dia** da Soberana Assembleia: a 1ª rodada de 2027 vai até 12/03/2027, e a 2ª rodada começa em 13/03/2027. | "Encerra na data da Soberana Assembleia" (R8). |
+| I3 | Eventos que **já passaram** não podem ser alterados nem excluídos: ficam no histórico. | Preservar a agenda realizada. |
+| I4 | A alteração muda a data (e a descrição), mas **não o ano nem o tipo**. Para mudar o tipo ou o ano, a Loja exclui e registra de novo. | O registro mantém sua rodada (R8) e seu ano. |
+| I5 | Não se registram datas no passado. | |
+| I6 | Uma mesma pessoa pode ter mais de uma função (por exemplo, Secretário de uma Loja e Grande Secretário). | Evita dois logins para a mesma pessoa. |
+
+## 10. Histórico de decisões
 
 | Data | Decisão |
 |---|---|

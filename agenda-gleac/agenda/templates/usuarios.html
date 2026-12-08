@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Usuários{% endblock %}
+{% block conteudo %}
+<div class="cabecalho"><h2>Usuários</h2></div>
+<p class="suave">Quem tem acesso à área restrita. Para trocar o titular na mudança de gestão, digite o nome e o CIM do novo
+  e salve: o anterior perde o acesso à função. No primeiro acesso, a senha é o próprio CIM.</p>
+
+{% for g in grupos %}
+<section class="cartao" id="g{{ g.loja_id }}">
+  <h3>{{ g.titulo }}</h3>
+  {% for perfil, t in g.vagas %}
+  <form method="post" action="{{ url_for('usuarios.definir') }}" class="vaga" data-uma-vez>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="perfil" value="{{ perfil }}">
+    <input type="hidden" name="loja_id" value="{{ g.loja_id }}">
+    <div class="vaga-titulo">{{ PERFIS[perfil] }}
+      {% if t and t.trocar_senha %}<span class="selo cinza">ainda não acessou</span>{% elif not t %}<span class="selo cinza">vago</span>{% endif %}</div>
+    <div class="vaga-campos">
+      <input name="nome" placeholder="Nome" value="{{ t.nome if t else '' }}" aria-label="Nome" required data-maiusculas>
+      <input name="cim" placeholder="CIM" inputmode="numeric" value="{{ t.cim if t else '' }}" aria-label="CIM" required>
+      <button class="btn pequeno" type="submit">Salvar</button>
+      {% if t %}
+      <button class="btn sec pequeno" type="submit" formaction="{{ url_for('usuarios.senha') }}" name="usuario_id" value="{{ t.usuario_id }}"
+              formnovalidate data-confirmar="A senha de {{ t.nome }} volta a ser o CIM. Confirma?">Senha inicial</button>
+      <button class="btn perigo pequeno" type="submit" formaction="{{ url_for('usuarios.remover') }}"
+              formnovalidate data-confirmar="Deixar vaga a função de {{ PERFIS[perfil] }}? {{ t.nome }} perde esse acesso.">Remover</button>
+      {% endif %}
+    </div>
+  </form>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}
