@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
-# Banco de dados e chave secreta — nunca versionar
-instance/
-*.db
-.env
-.env.*

@@ -1,9 +1,0 @@
-{# Selo colorido do tipo de registro #}
-{% macro selo_tipo(tipo, titulo=None) -%}
-  {%- if tipo == 'ASSEMBLEIA' -%}<span class="selo t-assembleia">Soberana Assembleia</span>
-  {%- else -%}<span class="selo t-{{ tipo|lower }}">{{ TIPOS_CURTOS[tipo] }}</span>{%- endif -%}
-{%- endmacro %}
-
-{% macro rodada(n) -%}
-  {%- if n == 1 %}1ª rodada{% elif n == 2 %}2ª rodada{% elif n == 3 %}registro livre{% endif -%}
-{%- endmacro %}
