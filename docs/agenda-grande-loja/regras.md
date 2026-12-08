@@ -80,8 +80,13 @@ As Lojas ficam divididas em dois Vales:
 **R8. Rodadas.**
 - **1ª rodada:** cada Loja pode registrar **uma** data de Iniciação, **uma** de Elevação, **uma** de Exaltação e **um** Evento de Grande Relevância para a Ordem.
 - **Abertura da 1ª rodada:** na data da **última Soberana Assembleia do ano anterior** (Solstício de Verão, 2º sábado de dezembro).
-- **Encerramento da 1ª rodada:** na data da **primeira Soberana Assembleia do ano** (Equinócio de Outono, 2º sábado de março), ou antes, se todas as Lojas já tiverem feito sua escolha. *(P2 decidida.)*
+- **Escolha parcial:** a Loja não é obrigada a registrar todos os tipos na 1ª rodada. Escolhe só o que quiser. *(P3 decidida.)*
+- **Alerta antes de salvar:** ao registrar na 1ª rodada, o sistema exibe um alerta antes de salvar, avisando que aquela é a escolha da Loja para aquele tipo na 1ª rodada e que uma nova data do mesmo tipo só poderá ser registrada na 2ª rodada. *(P3 decidida.)*
+- **Encerramento da 1ª rodada:** na data da **primeira Soberana Assembleia do ano** (Equinócio de Outono, 2º sábado de março), ou antes, se todas as Lojas já tiverem registrado todos os tipos. A Loja não precisa declarar que concluiu suas escolhas. *(P2 e P3 decididas.)*
+- **Loja que não escolheu:** quem não registrou nada na 1ª rodada pode registrar depois, já na 2ª rodada, concorrendo com as demais. *(P16 decidida.)*
 - **2ª rodada:** abre quando a 1ª rodada se encerra. Nela cada Loja pode registrar uma **segunda** data de cada tipo (inclusive um segundo Evento de Grande Relevância para a Ordem), por exemplo quando faz mais de uma Iniciação no ano.
+- **Depois da 2ª rodada:** **não há 3ª rodada.** Encerrada a 2ª rodada, o registro fica **livre**, sem limite de quantidade por tipo, mas continuam valendo as demais regras (R3 a R7). *(P5 decidida. O encerramento da 2ª rodada está em P18.)*
+- **Alteração não muda a rodada:** um registro feito na 1ª rodada e depois alterado continua contando como escolha da 1ª rodada. *(P9 decidida.)*
 
 Calendário das rodadas:
 
@@ -90,13 +95,19 @@ Calendário das rodadas:
 | 2027 | no lançamento do sistema (previsto para 11/12/2026), ver R18 | 13/03/2027 |
 | 2028 | 11/12/2027 | 11/03/2028 |
 
-**R9. Alteração e exclusão.** A Loja pode alterar ou excluir livremente os próprios registros. Uma data excluída ou deixada para trás numa alteração fica **imediatamente livre** para os demais.
+**R9. Alteração e exclusão.** A Loja pode alterar ou excluir livremente os próprios registros, **sem prazo mínimo**, mesmo às vésperas do evento. Toda alteração e exclusão fica na auditoria (R15). Uma data excluída ou deixada para trás numa alteração fica **imediatamente livre** para os demais. A nova data de uma alteração precisa respeitar as regras R3 a R6. *(P8 decidida.)*
 
-**R10. Eventos da Grande Loja.** A Grande Loja registra suas datas pelo Grão-Mestre ou pelo Grande Secretário e segue as mesmas regras das Lojas, com uma diferença: o evento da Grande Loja bloqueia a data **nos dois Vales**. *(P7 decidida.)*
+**R10. Eventos da Grande Loja.** A Grande Loja registra suas datas pelo Grão-Mestre ou pelo Grande Secretário e segue as mesmas regras das Lojas, com duas diferenças:
+- o evento da Grande Loja bloqueia a data **nos dois Vales**; *(P7 decidida.)*
+- o evento da Grande Loja **não entra nas rodadas**: pode ser registrado **a qualquer momento**, sem limite de quantidade, desde que respeite as demais regras (não pode ocupar data já bloqueada). *(P15 decidida.)*
 
 **R17. Evento de Grande Relevância para a Ordem.** É o nome, na norma, do evento festivo da Loja. Segue as mesmas regras das sessões magnas (R3 a R9), inclusive as rodadas (**um por rodada**), mas sem o alerta de placet (R7). *(P14 decidida.)*
 
 **R18. Transição para 2027.** A 1ª rodada de 2027 abre no **lançamento do sistema** e encerra normalmente na primeira Soberana Assembleia (13/03/2027). *(P17 decidida.)*
+
+**R19. Datas comemorativas.** Além das Soberanas Assembleias (R11), o sistema **não bloqueia** automaticamente nenhuma outra data. Posse do Grão-Mestre, 20 de agosto e outras datas que a Grande Loja queira reservar são registradas por ela como evento próprio (R10). *(P11 decidida.)*
+
+**R20. Dias da semana.** Não há restrição de dia da semana. *(P12 decidida.)*
 
 ## 5. Datas bloqueadas: Soberanas Assembleias
 
@@ -138,19 +149,13 @@ As datas são calculadas automaticamente a cada ano. As de 2027 conferem com as 
 
 **R16. Auditoria pública.** As informações de auditoria também são **públicas**.
 
+**R21. Administração do sistema.** O **Grão-Mestre** e o **Grande Secretário** administram o sistema: cadastram as Lojas, os Veneráveis Mestres e os Secretários, e fazem a troca de usuários na mudança de gestão das Lojas. *(P10 decidida.)*
+
 ## 8. Pendências para decidir
 
 | # | Questão | Observação |
 |---|---|---|
-| P3 | Na 1ª rodada, a Loja é obrigada a escolher todos os tipos (Iniciação, Elevação, Exaltação e Evento de Grande Relevância), ou pode escolher só alguns? | Afeta o encerramento antecipado da 1ª rodada ("todas as Lojas fizeram sua escolha"). |
-| P5 | Existe 3ª rodada ou rodadas seguintes? | Ou, depois da 2ª, o registro fica livre e sem limite? |
-| P8 | Existe prazo mínimo para excluir ou alterar um evento próximo? | Ex.: excluir uma sessão a 2 dias dela. |
-| P9 | Quando a Loja altera um registro da 1ª rodada, ele continua contando como escolha da 1ª rodada? | Sugestão: sim, a alteração não muda a rodada do registro. |
-| P10 | Quem administra o sistema (cadastro de Lojas, Veneráveis e Secretários, troca de gestão)? | Sugestão: o Grande Secretário. |
-| P11 | Há outras datas a bloquear além das Soberanas Assembleias? | Ex.: posse do Grão-Mestre, 20 de agosto (Dia do Maçom), feriados. Ou basta a Grande Loja registrá-las como evento próprio (R10)? |
-| P12 | Há alguma restrição de dia da semana? | |
-| P15 | **Eventos da Grande Loja** entram nas rodadas, ou podem ser registrados a qualquer momento? | |
-| P16 | Uma Loja que não registrou nada até o encerramento da 1ª rodada pode registrar depois? | Pela regra atual, sim, mas já dentro da 2ª rodada, concorrendo com todas. |
+| P18 | Quando **encerra a 2ª rodada** e o registro fica livre? | Sugestão: na Soberana Assembleia de junho (Solstício de Inverno, 2º sábado de junho), seguindo o mesmo padrão da 1ª rodada. Em 2027: 12/06/2027. |
 
 ## 9. Histórico de decisões
 
@@ -167,3 +172,12 @@ As datas são calculadas automaticamente a cada ano. As de 2027 conferem com as 
 | 08/12/2026 | P13: o Grão-Mestre também registra em nome de qualquer Loja e da Grande Loja, como o Grande Secretário (R2, R14). |
 | 08/12/2026 | P14: o evento festivo passa a se chamar **Evento de Grande Relevância para a Ordem**, um por rodada (R17). |
 | 08/12/2026 | P17: a 1ª rodada de 2027 abre no lançamento do sistema (R18). |
+| 08/12/2026 | P3: a Loja escolhe só os tipos que quiser na 1ª rodada; o sistema alerta antes de salvar; sem declaração de conclusão (R8). |
+| 08/12/2026 | P5: apenas duas rodadas; depois o registro fica livre (R8). |
+| 08/12/2026 | P8: sem prazo mínimo para alterar ou excluir (R9). |
+| 08/12/2026 | P9: o registro alterado mantém a rodada original (R8). |
+| 08/12/2026 | P10: Grão-Mestre e Grande Secretário administram o sistema (R21). |
+| 08/12/2026 | P11: nenhuma outra data é bloqueada automaticamente; a Grande Loja registra as suas como evento próprio (R19). |
+| 08/12/2026 | P12: sem restrição de dia da semana (R20). |
+| 08/12/2026 | P15: eventos da Grande Loja podem ser registrados a qualquer momento, fora das rodadas, respeitando as demais regras (R10). |
+| 08/12/2026 | P16: quem não escolheu na 1ª rodada registra na 2ª (R8). |
