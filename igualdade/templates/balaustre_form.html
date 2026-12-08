@@ -31,6 +31,11 @@
   <p class="suave">{{ s.data | extenso }} · Sessão {{ s.tipo }} · {{ s.grau }} Maçom</p>
   <p class="autosave" data-autosave-status>{% if registro %}✓ Salvo em {{ registro.atualizado_em[:10] | data }} às {{ registro.atualizado_em[11:16] }}{% else %}Salvamento automático a cada {{ AUTOSAVE_SEGUNDOS }} segundos.{% endif %}</p>
 
+  {% if not mesa_diretoria %}
+  <p class="aviso-cancelada">⚠️ Não há diretoria cadastrada para a gestão que inclui {{ s.data | data }}. A mesa abaixo é a que já estava salva neste balaústre; confira os nomes.
+    <a href="{{ url_for('diretoria.form', voltar=url_for('balaustre.form', sessao_id=s.id)) }}">Cadastrar a diretoria</a></p>
+  {% endif %}
+
   {% if not modelo_ok %}
   <p class="aviso-cancelada">⚠️ O modelo <code>secretaria/modelo_balaustre.docx</code> não foi encontrado no servidor. O documento não poderá ser gerado.</p>
   {% endif %}
@@ -58,7 +63,7 @@
       {{ erro(campo) }}
     </div>
     {% endfor %}
-    <p class="dica">A mesa vem da diretoria vigente. Altere apenas em caso de substituição.</p>
+    <p class="dica">A mesa vem da <a href="{{ url_for('diretoria.ver') }}">diretoria vigente</a>. Altere apenas em caso de substituição.</p>
 
     <h3>Trabalhos</h3>
     {{ texto('balaustre_anterior', 'Balaústre anterior', d.balaustre_anterior, 1) }}

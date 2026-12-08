@@ -63,6 +63,8 @@ Além das sessões e dos aniversários, a agenda mostra a **previsão de eventos
 
 **Planilha da agenda** (*Gerenciar → Exportar / Carregar planilha*): uma única aba com sessões e eventos (sem aniversários), em ordem de data. Na coluna *Tipo*, "Evento" indica um evento, com o nome em "Ordem do dia / Evento" e hora e local opcionais. Ao carregar, sessões são identificadas pela data e eventos pela data + nome; tudo aparece como prévia e só é gravado em "Incluir na agenda".
 
+**Busca na agenda:** o campo no alto da *Agenda* procura no **ano que está na tela** (sessões, eventos e aniversários) e o resultado aparece enquanto se digita, a partir de 2 letras, agrupado por mês. Não diferencia acentos nem maiúsculas, e quando há várias palavras todas precisam aparecer. Procura no tipo, grau, ordem do dia e motivo de cancelamento das sessões; no nome, local e hora dos eventos; e no nome e parentesco dos aniversariantes. A legenda de cores continua filtrando sobre o resultado, e as setas ◀ ▶ mantêm a busca ao trocar de ano.
+
 Eventos que tinham sido cadastrados como "sessão extraordinária" com a ordem do dia `Evento: <nome>` são movidos automaticamente para a tabela de eventos quando o sistema inicia (só os que não têm balaústre).
 
 ## Parque das Acácias: contratos de locação

@@ -26,6 +26,13 @@ def sessoes_do_mes(ano: int, mes: int):
         (f"{ano:04d}-{mes:02d}",)).fetchall()
 
 
+def sessoes_do_ano(ano: int):
+    return get_db().execute(
+        "SELECT s.*, b.id AS balaustre_id, b.dados AS balaustre_dados FROM sessao s LEFT JOIN balaustre b ON b.sessao_id = s.id "
+        "WHERE substr(s.data, 1, 4) = ? ORDER BY s.data, s.id",
+        (f"{ano:04d}",)).fetchall()
+
+
 def proxima_sessao():
     """Próxima sessão que vai acontecer e, se houver, a cancelada que vem antes dela.
 

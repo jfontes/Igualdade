@@ -1,0 +1,5 @@
+{# Resposta da busca enquanto se digita: só as partes da agenda que mudam. #}
+{% import "_agenda_lista.html" as agenda with context %}
+<div data-agenda-titulo>🗓️ Agenda de {{ ano if buscando else MESES[mes - 1] }}</div>
+<div data-agenda-topo>{{ agenda.topo() }}</div>
+<div data-agenda-lista>{{ agenda.lista() }}</div>

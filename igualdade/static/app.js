@@ -333,31 +333,40 @@
   document.querySelector("[data-rolar]")?.scrollIntoView({ inline: "center", block: "nearest" });
 
   // Agenda: a legenda também é filtro. Vários itens podem ficar marcados; nenhum = mostra tudo.
-  // O filtro continua ao trocar de mês/ano (guardado só nesta aba do navegador).
+  // O filtro continua ao trocar de mês/ano (guardado só nesta aba do navegador) e vale também
+  // sobre o resultado da busca.
+  let aplicarFiltroAgenda = () => {};
   const legenda = document.querySelector("[data-filtro-agenda]");
   if (legenda) {
     const CHAVE = "agenda-filtro";
     const botoes = [...legenda.querySelectorAll("[data-filtro]")];
-    const itens = [...document.querySelectorAll(".lista.agenda > li[data-cat]")];
-    const vazio = document.querySelector("[data-filtro-vazio]");
     const nomes = Object.fromEntries(botoes.map((b) => [b.dataset.filtro, b.textContent.trim()]));
     let marcados = new Set();
     try { marcados = new Set(JSON.parse(sessionStorage.getItem(CHAVE) || "[]").filter((c) => c in nomes)); } catch (_) {}
 
-    const aplicar = () => {
+    // A lista é trocada pela busca: os itens são procurados de novo a cada vez
+    aplicarFiltroAgenda = () => {
       botoes.forEach((b) => b.setAttribute("aria-pressed", marcados.has(b.dataset.filtro) ? "true" : "false"));
       legenda.classList.toggle("filtrando", marcados.size > 0);
+      const itens = [...document.querySelectorAll(".lista.agenda > li[data-cat]")];
       let visiveis = 0;
       itens.forEach((li) => {
         const mostra = !marcados.size || marcados.has(li.dataset.cat);
         li.hidden = !mostra;
         if (mostra) visiveis++;
       });
+      // Na busca, o nome do mês some quando nenhum item dele ficou visível
+      document.querySelectorAll(".lista.agenda > [data-mes-titulo]").forEach((t) => {
+        let el = t.nextElementSibling, algum = false;
+        while (el && !el.hasAttribute("data-mes-titulo")) { if (!el.hidden) { algum = true; break; } el = el.nextElementSibling; }
+        t.hidden = !algum;
+      });
+      const vazio = document.querySelector("[data-filtro-vazio]");
       if (vazio) {
         const lista = [...marcados].map((c) => nomes[c]);
         const texto = lista.length > 1 ? lista.slice(0, -1).join(", ") + " ou " + lista.at(-1) : lista[0];
         vazio.querySelector("[data-filtro-texto]").textContent =
-          `Nenhum compromisso de ${texto} em ${legenda.dataset.mesNome}.`;
+          `Nenhum compromisso de ${texto} ${vazio.dataset.contexto}.`;
         vazio.classList.toggle("oculto", !(itens.length && marcados.size && !visiveis));
       }
       try { sessionStorage.setItem(CHAVE, JSON.stringify([...marcados])); } catch (_) {}
@@ -365,9 +374,80 @@
     botoes.forEach((b) => b.addEventListener("click", () => {
       const cat = b.dataset.filtro;
       if (marcados.has(cat)) marcados.delete(cat); else marcados.add(cat);
-      aplicar();
+      aplicarFiltroAgenda();
     }));
-    aplicar();
+    aplicarFiltroAgenda();
+  }
+
+  // Agenda: busca no ano enquanto se digita. Sem JavaScript, o campo funciona com Enter.
+  // O servidor monta a lista (mesma regra da busca com Enter); aqui só se troca o pedaço da página.
+  const formBusca = document.querySelector("[data-busca-agenda]");
+  if (formBusca) {
+    const campo = formBusca.querySelector("input[name=q]");
+    const minimo = Number(campo.dataset.buscaMinimo) || 2;
+    const partes = ["[data-agenda-titulo]", "[data-agenda-topo]", "[data-agenda-lista]"];
+    let espera = null, pedido = null, ultima = null;
+
+    const enderecoDe = (q) => {
+      const url = new URL(formBusca.action, location.href);
+      new FormData(formBusca).forEach((v, k) => { if (k !== "q") url.searchParams.set(k, v); });
+      if (q.length >= minimo) url.searchParams.set("q", q);
+      return url;
+    };
+    const buscar = async (agora = false) => {
+      const q = campo.value.trim().replace(/\s+/g, " ");
+      const efetiva = q.length >= minimo ? q : "";
+      if (efetiva === ultima) return;
+      clearTimeout(espera);
+      if (!agora) { espera = setTimeout(() => buscar(true), 300); return; }
+      ultima = efetiva;
+      pedido?.abort();
+      pedido = new AbortController();
+      const url = enderecoDe(efetiva);
+      const parcial = new URL(url);
+      parcial.searchParams.set("parcial", "1");
+      formBusca.setAttribute("aria-busy", "true");
+      try {
+        const resp = await fetch(parcial, { signal: pedido.signal, credentials: "same-origin" });
+        if (!resp.ok || resp.redirected) throw new Error("falha");
+        const doc = new DOMParser().parseFromString(await resp.text(), "text/html");
+        partes.forEach((sel) => {
+          const novo = doc.querySelector(sel), atual = document.querySelector(sel);
+          if (!novo || !atual) return;
+          if (sel === "[data-agenda-titulo]") atual.textContent = novo.textContent;
+          else atual.replaceChildren(...novo.childNodes);
+        });
+        history.replaceState(null, "", url);
+        // As setas de ano mantêm a busca
+        document.querySelectorAll("[data-link-ano]").forEach((a) => {
+          const u = new URL(a.href);
+          if (efetiva) u.searchParams.set("q", efetiva); else u.searchParams.delete("q");
+          a.href = u;
+        });
+        document.querySelector("[data-rolar]")?.scrollIntoView({ inline: "center", block: "nearest" });
+        aplicarFiltroAgenda();
+      } catch (erro) {
+        if (erro.name !== "AbortError") { ultima = null; formBusca.submit(); } // sem resposta: busca comum
+      } finally {
+        formBusca.removeAttribute("aria-busy");
+      }
+    };
+    ultima = new URL(location.href).searchParams.get("q")?.trim() || "";
+    if (ultima.length < minimo) ultima = "";
+    campo.addEventListener("input", () => buscar());
+    formBusca.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      campo.blur(); // fecha o teclado do celular
+      buscar(true);
+    });
+    document.addEventListener("click", (ev) => {
+      const limpar = ev.target.closest("[data-limpar-busca]");
+      if (!limpar) return;
+      ev.preventDefault();
+      campo.value = "";
+      buscar(true);
+      campo.focus();
+    });
   }
 
   // Copiar texto (ex.: chave PIX) com um toque

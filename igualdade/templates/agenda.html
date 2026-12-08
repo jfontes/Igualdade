@@ -1,33 +1,37 @@
 {% extends "base.html" %}
 {% block titulo %}Agenda{% endblock %}
 {% block conteudo %}
+{% import "_agenda_lista.html" as agenda with context %}
 <div class="estreito">
   <div class="cabecalho">
-    <h2>🗓️ Agenda de {{ MESES[mes - 1] }}</h2>
+    <h2 data-agenda-titulo>🗓️ Agenda de {{ ano if buscando else MESES[mes - 1] }}</h2>
   </div>
 
   {% if current_user.admin %}
   <div class="botoes acoes-topo">
     <a class="btn" href="{{ url_for('gerenciar.gerenciar', ano=ano) }}">🗓️ Gerenciar</a>
-    <a class="btn sec" href="{{ url_for('diretoria.ver') }}">🏛️ Diretoria</a>
   </div>
   <p class="dica acoes-dica">Toque em uma sessão ou evento para alterar. Em <strong>Gerenciar</strong> você inclui sessões e eventos.</p>
   {% endif %}
 
+  <form class="busca-agenda" role="search" method="get" action="{{ url_for('main.agenda') }}" data-busca-agenda>
+    <input type="hidden" name="ano" value="{{ ano }}">
+    <input type="hidden" name="mes" value="{{ mes }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="Buscar em {{ ano }}: evento, sessão, aniversariante…"
+           aria-label="Buscar na agenda de {{ ano }}" enterkeyhint="search" autocomplete="off" maxlength="80"
+           data-busca-minimo="{{ BUSCA_MINIMO }}">
+    <button class="btn sec" type="submit" aria-label="Buscar">🔎</button>
+  </form>
+
   <nav class="anos anos-agenda" aria-label="Escolher ano">
-    <a class="btn sec pequeno" href="{{ url_for('main.agenda', ano=ano - 1, mes=mes) }}" aria-label="Ano anterior">◀</a>
+    <a class="btn sec pequeno" href="{{ url_for('main.agenda', ano=ano - 1, mes=mes, q=q or None) }}" aria-label="Ano anterior" data-link-ano>◀</a>
     <strong>{{ ano }}</strong>
-    <a class="btn sec pequeno" href="{{ url_for('main.agenda', ano=ano + 1, mes=mes) }}" aria-label="Próximo ano">▶</a>
+    <a class="btn sec pequeno" href="{{ url_for('main.agenda', ano=ano + 1, mes=mes, q=q or None) }}" aria-label="Próximo ano" data-link-ano>▶</a>
   </nav>
-  <nav class="abas" aria-label="Escolher mês">
-    {% for nome in MESES %}
-      <a href="{{ url_for('main.agenda', mes=loop.index, ano=ano) }}" class="{{ 'ativo' if loop.index == mes }}"
-         {% if loop.index == mes %}aria-current="page" data-rolar{% endif %}>{{ nome[:3] }}</a>
-    {% endfor %}
-  </nav>
+  <div data-agenda-topo>{{ agenda.topo() }}</div>
 
   {# Legenda que também filtra: toque para mostrar só aquela categoria (vários ao mesmo tempo) #}
-  <ul class="legenda" aria-label="Legenda das cores e filtro" data-filtro-agenda data-mes-nome="{{ MESES[mes - 1] | lower }}">
+  <ul class="legenda" aria-label="Legenda das cores e filtro" data-filtro-agenda>
     {% for cat, cor, rotulo in [('aprendiz', 'grau-aprendiz', 'Aprendiz'), ('companheiro', 'grau-companheiro', 'Companheiro'),
                                 ('mestre', 'grau-mestre', 'Mestre'), ('evento', 'evento', 'Evento'), ('aniversario', 'aniv', 'Aniversário')] %}
     <li><button type="button" class="filtro-legenda" data-filtro="{{ cat }}" aria-pressed="false"
@@ -35,75 +39,7 @@
     {% endfor %}
   </ul>
 
-  <div class="cartao">
-    {% if itens %}
-    <ul class="lista agenda">
-      {% for i in itens %}
-      {% set data_iso = '%04d-%02d-%02d' | format(ano, mes, i.dia) %}
-      {% set eh_hoje = data_iso == hoje.isoformat() %}
-      {% if i.tipo == 'sessao' %}
-        {% set s = i.s %}
-        {% set classe_dia = 'cancelada' if s.cancelada else 'grau-' ~ ((s.grau or 'indefinido') | lower) %}
-        <li data-cat="{{ (s.grau or '') | lower }}" class="sessao {{ 'hoje' if eh_hoje }} {{ 'passada' if data_iso < hoje.isoformat() }} {{ 'cancelada' if s.cancelada }}">
-          {% if current_user.admin %}<a class="item" href="{{ url_for('sessoes.form', sessao_id=s.id) }}">{% else %}<div class="item">{% endif %}
-            <span class="dia {{ classe_dia }}"><b>{{ '%02d' | format(i.dia) }}</b><small>{{ MESES[mes - 1][:3] }}</small></span>
-            <div class="corpo">
-              {% if s.cancelada %}
-                <div class="nome"><s>Sessão {{ s.tipo }}</s> <span class="selo cinza">Cancelada</span></div>
-                <div class="sub">Motivo: {{ s.motivo_cancelamento }}</div>
-              {% else %}
-                <div class="nome">Sessão {{ s.tipo }} · {{ s.grau }} Maçom
-                  {% if s.tipo != 'Ordinária' %}<span class="selo ouro">{{ s.tipo }}</span>{% endif %}
-                  {% if eh_hoje %}<span class="selo ouro">Hoje!</span>{% endif %}
-                  {% if current_user.admin and s.balaustre_id %}<span class="selo">Balaústre</span>{% endif %}</div>
-                {% if s.ordem_do_dia %}<div class="ordem">{{ s.ordem_do_dia }}</div>
-                {% elif current_user.admin %}<div class="sub">Ordem do dia ainda não informada. Toque para editar.</div>{% endif %}
-              {% endif %}
-            </div>
-          {% if current_user.admin %}</a>{% else %}</div>{% endif %}
-          {% if i.balaustre %}
-          <div class="acao-balaustre"><a class="btn sec pequeno" href="{{ url_for('balaustre_ver.ver', sessao_id=s.id) }}">📜 Balaústre</a></div>
-          {% endif %}
-        </li>
-      {% elif i.tipo == 'evento' %}
-        {% set e = i.e %}
-        <li data-cat="evento" class="evento {{ 'hoje' if eh_hoje }} {{ 'passada' if data_iso < hoje.isoformat() }} {{ 'cancelada' if e.cancelado }}">
-          {% if current_user.admin %}<a class="item" href="{{ url_for('eventos.form', evento_id=e.id) }}">{% else %}<div class="item">{% endif %}
-            <span class="dia {{ 'cancelada' if e.cancelado else 'evento' }}"><b>{{ '%02d' | format(i.dia) }}</b><small>{{ MESES[mes - 1][:3] }}</small></span>
-            <div class="corpo">
-              {% if e.cancelado %}
-                <div class="nome"><s>{{ e.titulo }}</s> <span class="bolo-nome" aria-hidden="true">🎉</span> <span class="selo cinza">Cancelado</span></div>
-                <div class="sub">Motivo: {{ e.motivo_cancelamento }}</div>
-              {% else %}
-                <div class="nome">{{ e.titulo }} <span class="bolo-nome" aria-hidden="true">🎉</span> <span class="selo evento">Evento</span>
-                  {% if eh_hoje %}<span class="selo ouro">Hoje!</span>{% endif %}</div>
-                {% if e.hora or e.local %}<div class="sub">{% if e.hora %}🕗 {{ e.hora }}{% endif %}{% if e.hora and e.local %} · {% endif %}{% if e.local %}📍 {{ e.local }}{% endif %}</div>{% endif %}
-              {% endif %}
-            </div>
-          {% if current_user.admin %}</a>{% else %}</div>{% endif %}
-        </li>
-      {% else %}
-        {% set a = i.a %}
-        <li data-cat="aniversario" class="{{ 'hoje' if eh_hoje }}">
-          <a class="item" href="{{ url_for('main.perfil', obreiro_id=a.obreiro_id) }}">
-            <span class="dia aniv"><b>{{ '%02d' | format(a.dia) }}</b><small>{{ MESES[mes - 1][:3] }}</small></span>
-            <div class="corpo">
-              <div class="nome">{{ a.nome }} <span class="bolo-nome" aria-hidden="true">🎂</span> {% if eh_hoje %}<span class="selo ouro">Hoje!</span>{% endif %}</div>
-              <div class="sub">
-                {% if a.vinculo == 'Obreiro' %}Obreiro{% else %}{{ a.vinculo }} do Ir∴ {{ a.de }}{% endif %}
-                {% if a.data_nascimento is com_ano %}· {{ ano - (a.data_nascimento[:4] | int) }} anos{% endif %}
-              </div>
-            </div>
-          </a>
-        </li>
-      {% endif %}
-      {% endfor %}
-    </ul>
-    <div class="vazio-msg oculto" data-filtro-vazio><span class="ic">🔎</span><span data-filtro-texto></span></div>
-    {% else %}
-    <div class="vazio-msg"><span class="ic">🗓️</span>Nenhum compromisso em {{ MESES[mes - 1] }} de {{ ano }}.</div>
-    {% endif %}
-  </div>
+  <div data-agenda-lista>{{ agenda.lista() }}</div>
   <p class="dica">As sessões começam às 20h. Os aniversários são de obreiros ativos e seus familiares; a idade é a que completam em {{ ano }}.</p>
 
 </div>

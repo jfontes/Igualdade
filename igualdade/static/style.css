@@ -660,3 +660,12 @@ code.hash { font-size: .72rem; overflow-wrap: anywhere; word-break: break-all; }
 .valor-total-contrato { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--bordo-claro); }
 .valor-total-contrato strong { font-size: 1.1rem; }
 label.btn.desativado { opacity: .5; pointer-events: none; }
+/* agenda: busca no ano (o resultado aparece enquanto se digita) */
+.busca-agenda { display: flex; gap: 8px; margin: 0 0 8px; }
+.busca-agenda input { flex: 1; min-width: 0; }
+.busca-agenda .btn { flex: none; min-height: 46px; padding: 0 14px; }
+.busca-agenda[aria-busy="true"] input { background: #fbf7f7; }
+.busca-resumo { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; font-size: .9rem; color: var(--suave); }
+.lista.agenda > li.mes-titulo { padding: 12px 4px 4px; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--bordo); }
+.lista.agenda > li.mes-titulo:first-child { padding-top: 2px; }
+.lista.agenda > li.mes-titulo[hidden] { display: none; }

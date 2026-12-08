@@ -1,5 +1,6 @@
 """Telas do obreiro: painel, minhas informações, familiares, aniversariantes e quadro."""
 import json
+import unicodedata
 from datetime import date
 
 from flask import (Blueprint, abort, flash, redirect, render_template, request,
@@ -297,12 +298,60 @@ def aniversariantes():
     return redirect(url_for("main.agenda", **request.args))
 
 
+BUSCA_MINIMO = 2  # letras para a busca começar (com uma só, quase tudo aparece)
+
+
+def _sem_acento(texto) -> str:
+    t = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode()
+    return " ".join(t.lower().split())
+
+
+def _texto_busca(item) -> str:
+    """O que a busca da agenda enxerga em cada item (o mesmo que aparece na tela)."""
+    if item["tipo"] == "sessao":
+        s = item["s"]
+        partes = ["Sessão", s["tipo"], s["grau"], "Maçom", s["ordem_do_dia"]]
+        if s["cancelada"]:
+            partes += ["Cancelada", s["motivo_cancelamento"]]
+    elif item["tipo"] == "evento":
+        e = item["e"]
+        partes = ["Evento", e["titulo"], e["local"], e["hora"]]
+        if e["cancelado"]:
+            partes += ["Cancelado", e["motivo_cancelamento"]]
+    else:
+        a = item["a"]
+        partes = ["Aniversário", a["nome"], a["vinculo"], a["de"]]
+    return _sem_acento(" ".join(str(p) for p in partes if p))
+
+
+def _itens_agenda(ano: int, meses):
+    """Sessões, eventos e aniversários dos meses pedidos, na ordem em que acontecem."""
+    from .balaustre import concluido
+    from .eventos import eventos_do_ano, eventos_do_mes
+    from .sessoes import sessoes_do_ano, sessoes_do_mes
+    ano_todo = len(meses) == 12
+    sessoes = sessoes_do_ano(ano) if ano_todo else sessoes_do_mes(ano, meses[0])
+    eventos = eventos_do_ano(ano) if ano_todo else eventos_do_mes(ano, meses[0])
+    itens = [{"tipo": "sessao", "mes": int(s["data"][5:7]), "dia": int(s["data"][8:]), "s": s,
+              "balaustre": bool(s["balaustre_dados"]) and concluido(json.loads(s["balaustre_dados"]))}
+             for s in sessoes]
+    itens += [{"tipo": "evento", "mes": int(e["data"][5:7]), "dia": int(e["data"][8:]), "e": e} for e in eventos]
+    for m in meses:
+        itens += [{"tipo": "aniversario", "mes": m, "dia": a["dia"], "a": a}
+                  for a in consultar_aniversariantes(f"{m:02d}")]
+    ordem = {"sessao": 0, "evento": 1, "aniversario": 2}
+    itens.sort(key=lambda i: (i["mes"], i["dia"], ordem[i["tipo"]]))
+    return itens
+
+
 @bp.route("/agenda")
 @login_required
 def agenda():
-    """Compromissos do mês: sessões, eventos e aniversários, na mesma lista, por dia."""
-    from .eventos import eventos_do_mes
-    from .sessoes import sessoes_do_mes
+    """Compromissos do mês: sessões, eventos e aniversários, na mesma lista, por dia.
+
+    Com ?q= busca no ano inteiro (sem diferenciar acentos e maiúsculas; todas as palavras
+    precisam aparecer). Com ?parcial=1 devolve só a lista, para a busca enquanto se digita.
+    """
     hoje = date.today()
     try:
         mes = int(request.args.get("mes", hoje.month))
@@ -311,16 +360,17 @@ def agenda():
             raise ValueError
     except ValueError:
         mes, ano = hoje.month, hoje.year
-    from .balaustre import concluido
-    itens = [{"tipo": "sessao", "dia": int(s["data"][8:]), "s": s,
-              "balaustre": bool(s["balaustre_dados"]) and concluido(json.loads(s["balaustre_dados"]))}
-             for s in sessoes_do_mes(ano, mes)]
-    itens += [{"tipo": "evento", "dia": int(e["data"][8:]), "e": e} for e in eventos_do_mes(ano, mes)]
-    itens += [{"tipo": "aniversario", "dia": a["dia"], "a": a}
-              for a in consultar_aniversariantes(f"{mes:02d}")]
-    ordem = {"sessao": 0, "evento": 1, "aniversario": 2}
-    itens.sort(key=lambda i: (i["dia"], ordem[i["tipo"]]))
-    return render_template("agenda.html", itens=itens, mes=mes, ano=ano, MESES=MESES, hoje=hoje)
+    q = " ".join(request.args.get("q", "").split())[:80]
+    buscando = len(q) >= BUSCA_MINIMO
+    if buscando:
+        palavras = _sem_acento(q).split()
+        itens = [i for i in _itens_agenda(ano, list(range(1, 13)))
+                 if all(p in _texto_busca(i) for p in palavras)]
+    else:
+        itens = _itens_agenda(ano, [mes])
+    modelo = "_agenda_parcial.html" if request.args.get("parcial") else "agenda.html"
+    return render_template(modelo, itens=itens, mes=mes, ano=ano, MESES=MESES, hoje=hoje,
+                           q=q, buscando=buscando, BUSCA_MINIMO=BUSCA_MINIMO)
 
 
 # ---------------------------------------------------------------- RF04
