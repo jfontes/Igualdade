@@ -80,7 +80,8 @@ As Lojas ficam divididas em dois Vales:
 **R8. Rodadas.**
 - **1ª rodada:** cada Loja pode registrar **uma** data de Iniciação, **uma** de Elevação, **uma** de Exaltação e **um** Evento de Grande Relevância para a Ordem.
 - **Abertura da 1ª rodada:** na data da **última Soberana Assembleia do ano anterior** (Solstício de Verão, 2º sábado de dezembro).
-- **Calendário salvo de uma vez:** na 1ª rodada, a Loja cadastra seu calendário e salva. **Ao salvar, ainda que uma única data, a Loja exerce sua oportunidade na 1ª rodada.** Ela não pode voltar depois, na mesma rodada, para incluir os tipos que deixou de fora: esses ficam para a 2ª rodada. *(P3 decidida.)*
+- **Participação na 1ª rodada:** na 1ª rodada, a Loja cadastra seu calendário e salva. **Ao salvar, ainda que uma única data, a Loja já conta como tendo participado da 1ª rodada** (o que vale para o encerramento antecipado). *(P3 decidida.)*
+- **Movimentação livre durante a 1ª rodada:** enquanto a 1ª rodada não encerrar, a Loja que já salvou pode **incluir os tipos que faltavam** e **movimentar livremente** suas escolhas (sempre uma data de cada tipo). Encerrada a 1ª rodada, os tipos que ficaram de fora só podem ser incluídos na 2ª rodada. *(Decidido em 08/12/2026.)*
 - **Escolha parcial:** a Loja não é obrigada a registrar todos os tipos. Escolhe só o que quiser. *(P3 decidida.)*
 - **Alerta antes de salvar:** se o calendário estiver sem algum dos tipos (Iniciação, Elevação, Exaltação ou Evento de Grande Relevância para a Ordem), o sistema alerta, antes de salvar, que a Loja está cadastrando seu calendário **sem a ocorrência desse evento** na 1ª rodada. A Loja confirma ou volta para completar. *(P3 decidida.)*
 - **Encerramento da 1ª rodada:** na data da **primeira Soberana Assembleia do ano** (Equinócio de Outono, 2º sábado de março), ou antes, **quando todas as Lojas tiverem salvado seu calendário da 1ª rodada**. *(P2 e P3 decididas.)*
@@ -182,3 +183,4 @@ Nenhuma pendência em aberto.
 | 08/12/2026 | P15: eventos da Grande Loja podem ser registrados a qualquer momento, fora das rodadas, respeitando as demais regras (R10). |
 | 08/12/2026 | P16: quem não escolheu na 1ª rodada registra na 2ª (R8). |
 | 08/12/2026 | P18: a 2ª rodada encerra na Soberana Assembleia de junho; depois o registro fica livre (R8). |
+| 08/12/2026 | Durante a 1ª rodada, a Loja que já salvou pode incluir os tipos que faltavam e movimentar livremente suas escolhas; salvar ao menos uma data conta como participação (R8). |
